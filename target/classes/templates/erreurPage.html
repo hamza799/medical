@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Compiled and minified CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css"/>
+
+    <!-- Compiled and minified JavaScript -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/js/materialize.min.js"></script>
+            
+<link rel="stylesheet" type="text/css"
+	th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}" />
+
+<title>Registration</title>
+<style>
+body, html {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  /* The image used */
+background:  no-repeat  fixed;
+
+  /* Full height */
+  height: 100%; 
+
+  /* Center and scale the image nicely */
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  
+}
+
+.formText
+{   
+  color: white;
+  font-size: 200%;
+}
+</style>
+
+</head>
+
+
+<body th:style="'  height: 100%;
+   background-size: cover;'"
+   th:style="'background:url('+ @{/img/erreur.jpg} +');'"
+ >
+<!-- 
+	<nav class="navbar navbar-inverse navbar-fixed-top">
+		<div class="container">
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle collapsed"
+					data-toggle="collapse" data-target="#navbar" aria-expanded="false"
+					aria-controls="navbar">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+				<a class="navbar-brand" href="#" th:href="@{/}">Registration and
+					Login Module</a>
+			</div>
+		</div>
+	</nav> -->
+
+	<br></br>
+	<br></br>
+
+	<div class="container">
+        
+		<div  style="margin-top:0%; " class="row">
+			<div class="col-md-12" style ="position: absolute;
+  bottom: 70%; left : 40%; ">
+			
+  <button  type="button" onclick="window.location.href='/'" style=" position:relative ;  left: 45%; top: 50%;  text-align: left;" class="btn icon-btn btn-primary">
+<span class="glyphicon btn-glyphicon glyphicon glyphicon glyphicon glyphicon-eye-open img-circle text-success"></span>
+click to go to home page 
+</button> 
+			</div>
+		</div>
+
+	</div>
+
+	<script type="text/javascript"
+		th:src="@{/webjars/jquery/3.2.1/jquery.min.js/}"></script>
+	<script type="text/javascript"
+		th:src="@{/webjars/bootstrap/3.3.7/js/bootstrap.min.js}"></script>
+
+</body>
+</html>

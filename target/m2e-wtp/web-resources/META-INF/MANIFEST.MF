@@ -1,0 +1,11 @@
+Manifest-Version: 1.0
+Built-By: TONPC
+Build-Jdk: 16.0.2
+Implementation-Title: spring-multitenant-demo
+Implementation-Version: 0.0.1-SNAPSHOT
+Implementation-Vendor-Id: com.arivu
+Implementation-Vendor: Pivotal Software, Inc.
+Implementation-URL: http://projects.spring.io/spring-boot/spring-multite
+ nant-demo/
+Created-By: Maven Integration for Eclipse
+

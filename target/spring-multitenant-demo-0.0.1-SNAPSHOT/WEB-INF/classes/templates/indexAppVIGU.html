@@ -1,0 +1,1584 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3"  itemtype="http://schema.org/Product"  xmlns="http://www.w3.org/1999/html">
+<head>
+<meta charset="utf-8" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="https://www.w3schools.com/w3css/4/w3.css">
+<meta name="ctx" th:content="${#httpServletRequest.getContextPath()}" />
+
+
+	<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+	<link rel="stylesheet" type="text/css" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+<link href="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css" rel="stylesheet" id="bootstrap-css">
+<script src="//maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+<script src="//code.jquery.com/jquery-1.11.1.min.js"></script>
+<link rel="stylesheet" type="text/css"
+	th:href="@{/webjars/bootstrap/3.3.7/css/bootstrap.min.css}" >
+
+      
+  <style>
+  .responsiveIMG {
+  width: 100%;
+  height: auto;
+}
+  .containerIframe {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding-top: 56.25%; /* 16:9 Aspect Ratio */
+}
+
+.responsive-iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.panel.with-nav-tabs .panel-heading{
+    padding: 5px 5px 0 5px;
+}
+.panel.with-nav-tabs .nav-tabs{
+	border-bottom: none;
+}
+.panel.with-nav-tabs .nav-justified{
+	margin-bottom: -1px;
+}
+/********************************************************************/
+/*** PANEL DEFAULT ***/
+.with-nav-tabs.panel-default .nav-tabs > li > a,
+.with-nav-tabs.panel-default .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-default .nav-tabs > li > a:focus {
+    color: #777;
+}
+.with-nav-tabs.panel-default .nav-tabs > .open > a,
+.with-nav-tabs.panel-default .nav-tabs > .open > a:hover,
+.with-nav-tabs.panel-default .nav-tabs > .open > a:focus,
+.with-nav-tabs.panel-default .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-default .nav-tabs > li > a:focus {
+    color: #777;
+	background-color: #ddd;
+	border-color: transparent;
+}
+.with-nav-tabs.panel-default .nav-tabs > li.active > a,
+.with-nav-tabs.panel-default .nav-tabs > li.active > a:hover,
+.with-nav-tabs.panel-default .nav-tabs > li.active > a:focus {
+	color: #555;
+	background-color: #fff;
+	border-color: #ddd;
+	border-bottom-color: transparent;
+}
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu {
+    background-color: #f5f5f5;
+    border-color: #ddd;
+}
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu > li > a {
+    color: #777;   
+}
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu > li > a:hover,
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu > li > a:focus {
+    background-color: #ddd;
+}
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu > .active > a,
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu > .active > a:hover,
+.with-nav-tabs.panel-default .nav-tabs > li.dropdown .dropdown-menu > .active > a:focus {
+    color: #fff;
+    background-color: #555;
+}
+/********************************************************************/
+/*** PANEL PRIMARY ***/
+.with-nav-tabs.panel-primary .nav-tabs > li > a,
+.with-nav-tabs.panel-primary .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-primary .nav-tabs > li > a:focus {
+    color: #fff;
+}
+.with-nav-tabs.panel-primary .nav-tabs > .open > a,
+.with-nav-tabs.panel-primary .nav-tabs > .open > a:hover,
+.with-nav-tabs.panel-primary .nav-tabs > .open > a:focus,
+.with-nav-tabs.panel-primary .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-primary .nav-tabs > li > a:focus {
+	color: #fff;
+	background-color: #3071a9;
+	border-color: transparent;
+}
+.with-nav-tabs.panel-primary .nav-tabs > li.active > a,
+.with-nav-tabs.panel-primary .nav-tabs > li.active > a:hover,
+.with-nav-tabs.panel-primary .nav-tabs > li.active > a:focus {
+	color: #428bca;
+	background-color: #fff;
+	border-color: #428bca;
+	border-bottom-color: transparent;
+}
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu {
+    background-color: #428bca;
+    border-color: #3071a9;
+}
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu > li > a {
+    color: #fff;   
+}
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu > li > a:hover,
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu > li > a:focus {
+    background-color: #3071a9;
+}
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu > .active > a,
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu > .active > a:hover,
+.with-nav-tabs.panel-primary .nav-tabs > li.dropdown .dropdown-menu > .active > a:focus {
+    background-color: #4a9fe9;
+}
+/********************************************************************/
+/*** PANEL SUCCESS ***/
+.with-nav-tabs.panel-success .nav-tabs > li > a,
+.with-nav-tabs.panel-success .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-success .nav-tabs > li > a:focus {
+	color: #3c763d;
+}
+.with-nav-tabs.panel-success .nav-tabs > .open > a,
+.with-nav-tabs.panel-success .nav-tabs > .open > a:hover,
+.with-nav-tabs.panel-success .nav-tabs > .open > a:focus,
+.with-nav-tabs.panel-success .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-success .nav-tabs > li > a:focus {
+	color: #3c763d;
+	background-color: #d6e9c6;
+	border-color: transparent;
+}
+.with-nav-tabs.panel-success .nav-tabs > li.active > a,
+.with-nav-tabs.panel-success .nav-tabs > li.active > a:hover,
+.with-nav-tabs.panel-success .nav-tabs > li.active > a:focus {
+	color: #3c763d;
+	background-color: #fff;
+	border-color: #d6e9c6;
+	border-bottom-color: transparent;
+}
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu {
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+}
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu > li > a {
+    color: #3c763d;   
+}
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu > li > a:hover,
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu > li > a:focus {
+    background-color: #d6e9c6;
+}
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu > .active > a,
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu > .active > a:hover,
+.with-nav-tabs.panel-success .nav-tabs > li.dropdown .dropdown-menu > .active > a:focus {
+    color: #fff;
+    background-color: #3c763d;
+}
+/********************************************************************/
+/*** PANEL INFO ***/
+.with-nav-tabs.panel-info .nav-tabs > li > a,
+.with-nav-tabs.panel-info .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-info .nav-tabs > li > a:focus {
+	color: #31708f;
+}
+.with-nav-tabs.panel-info .nav-tabs > .open > a,
+.with-nav-tabs.panel-info .nav-tabs > .open > a:hover,
+.with-nav-tabs.panel-info .nav-tabs > .open > a:focus,
+.with-nav-tabs.panel-info .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-info .nav-tabs > li > a:focus {
+	color: #31708f;
+	background-color: #bce8f1;
+	border-color: transparent;
+}
+.with-nav-tabs.panel-info .nav-tabs > li.active > a,
+.with-nav-tabs.panel-info .nav-tabs > li.active > a:hover,
+.with-nav-tabs.panel-info .nav-tabs > li.active > a:focus {
+	color: #31708f;
+	background-color: #fff;
+	border-color: #bce8f1;
+	border-bottom-color: transparent;
+}
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu {
+    background-color: #d9edf7;
+    border-color: #bce8f1;
+}
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu > li > a {
+    color: #31708f;   
+}
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu > li > a:hover,
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu > li > a:focus {
+    background-color: #bce8f1;
+}
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu > .active > a,
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu > .active > a:hover,
+.with-nav-tabs.panel-info .nav-tabs > li.dropdown .dropdown-menu > .active > a:focus {
+    color: #fff;
+    background-color: #31708f;
+}
+/********************************************************************/
+/*** PANEL WARNING ***/
+.with-nav-tabs.panel-warning .nav-tabs > li > a,
+.with-nav-tabs.panel-warning .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-warning .nav-tabs > li > a:focus {
+	color: #8a6d3b;
+}
+.with-nav-tabs.panel-warning .nav-tabs > .open > a,
+.with-nav-tabs.panel-warning .nav-tabs > .open > a:hover,
+.with-nav-tabs.panel-warning .nav-tabs > .open > a:focus,
+.with-nav-tabs.panel-warning .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-warning .nav-tabs > li > a:focus {
+	color: #8a6d3b;
+	background-color: #faebcc;
+	border-color: transparent;
+}
+.with-nav-tabs.panel-warning .nav-tabs > li.active > a,
+.with-nav-tabs.panel-warning .nav-tabs > li.active > a:hover,
+.with-nav-tabs.panel-warning .nav-tabs > li.active > a:focus {
+	color: #8a6d3b;
+	background-color: #fff;
+	border-color: #faebcc;
+	border-bottom-color: transparent;
+}
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu {
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+}
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu > li > a {
+    color: #8a6d3b; 
+}
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu > li > a:hover,
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu > li > a:focus {
+    background-color: #faebcc;
+}
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu > .active > a,
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu > .active > a:hover,
+.with-nav-tabs.panel-warning .nav-tabs > li.dropdown .dropdown-menu > .active > a:focus {
+    color: #fff;
+    background-color: #8a6d3b;
+}
+/********************************************************************/
+/*** PANEL DANGER ***/
+.with-nav-tabs.panel-danger .nav-tabs > li > a,
+.with-nav-tabs.panel-danger .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-danger .nav-tabs > li > a:focus {
+	color: #a94442;
+}
+.with-nav-tabs.panel-danger .nav-tabs > .open > a,
+.with-nav-tabs.panel-danger .nav-tabs > .open > a:hover,
+.with-nav-tabs.panel-danger .nav-tabs > .open > a:focus,
+.with-nav-tabs.panel-danger .nav-tabs > li > a:hover,
+.with-nav-tabs.panel-danger .nav-tabs > li > a:focus {
+	color: #a94442;
+	background-color: #ebccd1;
+	border-color: transparent;
+}
+.with-nav-tabs.panel-danger .nav-tabs > li.active > a,
+.with-nav-tabs.panel-danger .nav-tabs > li.active > a:hover,
+.with-nav-tabs.panel-danger .nav-tabs > li.active > a:focus {
+	color: #a94442;
+	background-color: #fff;
+	border-color: #ebccd1;
+	border-bottom-color: transparent;
+}
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu {
+    background-color: #f2dede; /* bg color */
+    border-color: #ebccd1; /* border color */
+}
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu > li > a {
+    color: #a94442; /* normal text color */  
+}
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu > li > a:hover,
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu > li > a:focus {
+    background-color: #ebccd1; /* hover bg color */
+}
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu > .active > a,
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu > .active > a:hover,
+.with-nav-tabs.panel-danger .nav-tabs > li.dropdown .dropdown-menu > .active > a:focus {
+    color: #fff; /* active text color */
+    background-color: #a94442; /* active bg color */
+}
+ * {
+  box-sizing: border-box;
+}
+
+ .formInput{
+ background-color: #d9edf7;
+ }
+  .btn-glyphicon {
+    padding:8px;
+    background:#ffffff;
+    margin-right:4px;
+}
+.icon-btn {
+    padding: 1px 15px 3px 2px;
+    border-radius:50px;
+    
+}
+  /* width */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  background: #f1f1f1; 
+}
+ 
+/* Handle */
+::-webkit-scrollbar-thumb {
+  background: #888; 
+}
+
+/* Handle on hover */
+::-webkit-scrollbar-thumb:hover {
+  background: #555; 
+}
+  .main-section{
+  border: 1px solid #000;
+}
+.left-sidebar{
+  background-color:#3A3A3A;
+  padding: 0px;
+}
+.searchbox{
+  width: 100%;
+  padding:27px 10px;
+  border-bottom:2px solid #000;
+}
+.form-control,.search-icon,.search-icon:hover{
+  background-color: #6A6C75;
+  border:1px solid #fff;
+  color:#fff;
+  box-shadow: none !important;
+}
+.form-control:focus{
+  border:1px solid #fff;
+}
+.chat-left-img,.chat-left-detail{
+  float: left;
+}
+.left-chat{
+  overflow-y:scroll;
+}
+.left-chat ul{
+  overflow: hidden;
+  padding: 0px;
+}
+.left-chat ul li{
+  list-style: none;
+  width:100%;
+  float: left;
+  margin:10px 0px 8px 15px;
+}
+.chat-left-img img{
+  width:50px;
+  height:50px;
+  border-radius: 50%;
+  text-align: left;
+  float:fixed;
+  border:3px solid #6B6F79;
+}
+.chat-left-detail{
+  margin-left: 10px;
+}
+.chat-left-detail p{
+  margin: 0px;
+  color:#fff;
+  padding:7px 0px 0px;
+}
+.chat-left-detail span{
+  color:#B8BAC3;
+}
+.chat-left-detail span i{
+  color:#86BB71;
+  font-size: 10px;
+}
+.chat-left-detail .orange{
+  color:#E38968;
+}
+.right-sidebar{
+  border-left:2px solid #000;
+}
+.right-header{
+  border-bottom:2px solid #000;
+  margin:0px;
+  padding: 0px;
+}
+.right-header-img img{
+  width:50px;
+  height:50px;
+  float: left;
+  border-radius: 50%;
+  border:3px solid #61BC71;
+  margin-right: 10px;
+}
+.right-header{
+  padding:20px;
+  height:90px;
+  background-color:#3A3A3A; 
+}
+.right-header-detail p{
+  margin: 0px;
+  color:#fff;
+  font-weight: bold;
+  padding-top:5px;
+}
+.right-header-detail span{
+  color:#9FA5AF;
+  font-size: 12px;
+}
+.rightside-left-chat,.rightside-right-chat{
+  float:left;
+  width:80%;
+  position: relative;
+}
+.rightside-right-chat{
+  float:right;
+  margin-right:35px;
+}
+.right-header-contentChat{
+  overflow-y: scroll; 
+  background-color: #FFFFFF;
+  position: relative;
+}
+.right-header-contentChat ul li{
+  list-style: none;
+  margin-top:20px;  
+}
+.right-header-contentChat .rightside-left-chat p,.right-header-contentChat .rightside-right-chat p{
+  background-color: #86BB71;
+  padding:15px;
+  border-radius:8px;
+  color:#fff;
+}
+.right-header-contentChat .rightside-right-chat p{
+  background-color: #94C2ED;
+}
+.right-chat-textbox{
+  padding: 15px 30px;
+  width: 100%;
+  background-color: #3A3A3A;
+}
+.right-chat-textbox input{
+  width:88%;
+  height:40px;
+  color:#9FA5AF;
+  border-radius:5px;
+  padding: 0px 10px;
+  border:1px solid #c1c1c1;
+}
+.right-chat-textbox a i{
+  color:#3A3A3A;
+  text-align: center;
+  height:40px;
+  width:40px;
+  background-color:#fff; 
+  border-radius: 50%;
+  padding:12px 0px;
+  margin-left:20px;
+}
+.rightside-left-chat span i,.rightside-right-chat span i{
+  color: #86BB71;
+  font-size: 12px;
+}
+.rightside-right-chat span i{
+  color:#94C2ED;
+}
+.rightside-right-chat span{
+  float:right;
+}
+.rightside-right-chat span small,.rightside-left-chat span small{
+  color:#BDBDC2;
+}
+.rightside-left-chat:before{
+  content: " ";
+  position:absolute;
+  top:14px;
+  left:15px;
+  bottom:150px;
+  border:15px solid transparent;
+  border-bottom-color:#86BB71; 
+  z-index: 1;
+}
+.rightside-right-chat:before{
+  content: " ";
+  position:absolute;
+  top:14px;
+  right:15px;
+  bottom:150px;
+  border:15px solid transparent;
+  border-bottom-color:#94C2ED; 
+}
+@media only screen and (max-width:320px){
+  .main-section{
+    display: none;
+  }
+}
+   
+    table{
+    font-family:'Calibri';
+    font-size:15px;
+    background-color:#fff;
+    color:#333;
+}
+.modal-header{
+    background-color:#333;
+    color:#fff;
+}
+@media (min-width: 768px){
+.modal-dialog {
+    width: 1200px;
+    }}
+  </style>
+<!------ Include the above in your HEAD tag ---------->
+<title> savingLife </title>
+
+<link href="http://cdn.jsdelivr.net/webjars/fullcalendar/2.2.5/fullcalendar.css"
+	th:href="@{/webjars/fullcalendar/2.2.5/fullcalendar.css}"
+	rel="stylesheet"></link>
+<link href="http://cdn.jsdelivr.net/webjars/fullcalendar/2.2.5/fullcalendar.print.css"
+	th:href="@{/webjars/fullcalendar/2.2.5/fullcalendar.print.css}"
+	rel="stylesheet" media="print"></link>
+
+<script src="http://cdn.jsdelivr.net/webjars/jquery/2.9.0/jquery.min.js"
+	th:src="@{/webjars/momentjs/2.9.0/min/moment.min.js}"
+	type="text/javascript"></script>
+<script src="http://cdn.jsdelivr.net/webjars/jquery/3.4.1/jquery.min.js"
+	th:src="@{/webjars/jquery/3.4.1/jquery.min.js}" type="text/javascript"></script>
+<script src="http://cdn.jsdelivr.net/webjars/fullcalendar/2.2.5/fullcalendar.min.js"
+	th:src="@{/webjars/fullcalendar/2.2.5/fullcalendar.min.js}"
+	type="text/javascript"></script>
+
+
+<link rel="stylesheet"
+	href="http//code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css"
+	th:href="@{/webjars/jquery-ui/1.12.1/jquery-ui.css}" />
+<script
+	src="http//code.jquery.com/ui/1.12.1/themes/smoothness/jquery-ui.css"
+	th:src="@{/webjars/jquery-ui/1.12.1/jquery-ui.js}"
+	type="text/javascript"></script>
+
+<script>
+  
+  $(function() {
+    var dialog, form,
+ 
+     	tips = $( ".validateTips" ); 
+    
+    function validateDateRange(start, end) {
+    	
+    	if(!start.isValid()) {
+    		alert("Start date is invalid");
+    		return false; 
+    	}
+    	
+    	if(!end.isValid()) {
+    		alert("End date is invalid");
+    		return false; 
+    	}
+    	
+    	if(start.isAfter(end)) {
+	 		alert("End date must be after start date");	
+	 		return false; 
+	 	}
+    	
+    	if(start.isSame(end)) {
+    		alert("End date must be after start date");
+    		return false;
+    	}
+    	return true;
+    }
+    
+	 
+   	function removeEvent() {  
+   		
+   		var eventStart = moment(modstartdateandtime.value);
+ 			var eventEnd = moment(modenddateandtime.value);
+   		
+    	var eventData;
+		if (moduid.value) {
+			eventData = {
+				id: moduid.value,
+				title: modtitle.value,
+				start: eventStart,
+				finish: eventEnd, 
+				//description: moddescription.value
+			};
+			
+    		editDialog.dialog( "close" );
+    	
+	    	$.ajax({
+			    type: "DELETE",
+			    url: "/event/"+codecabinet,
+			    data: JSON.stringify(eventData),
+			    contentType: "application/json; charset=utf-8",
+			    dataType: "json",
+			    success: function(data){
+			    	$('#calendar').fullCalendar( 'refetchEvents' );
+			    },
+			    failure: function(errMsg) {
+			        alert(errMsg);
+			    }
+			});
+		}
+	    return true;
+    }
+	   
+    function editEvent(event, elements) {
+    	var eventStart = moment(event.start).format("YYYY-MM-DDTHH:mm:ss"); //moment(event.start);
+ 			var eventEnd = moment(event.finish).format("YYYY-MM-DDTHH:mm:ss");
+ 			
+ 			alert (eventStart + "   " + eventEnd + "   " + event.finish);
+       	modtitle.value = event.title;
+	  //  moddescription.value = event.description; 
+	    modstartdateandtime.value = eventStart;			
+	    modenddateandtime.value = eventEnd;
+	    moduid.value = event.id;
+	    editDialog.dialog( "open" );
+    }	
+    
+    function saveEvent() {
+    	var valid = true;
+ 			
+	 	var eventStart = moment(modstartdateandtime.value);
+ 			var eventEnd = moment(modenddateandtime.value).add(1, "h");
+ 
+ 			valid = valid && modtitle.value;
+	 	valid = valid && startdateandtime.value;
+	 	valid = valid && validateDateRange(eventStart, eventEnd);
+	   
+		if ( valid ) {
+	    	var eventData;
+			if (modtitle.value) {
+				eventData = {
+					id: moduid.value,
+					title: modtitle.value,
+					start: eventStart,
+					finish:  eventEnd, 
+				//	description: moddescription.value
+				};
+		//		alert(eventData.title.value + " " + eventData.start.value + " " + eventData.finish.value)
+		//		$('#calendar').fullCalendar('renderEvent', eventData, true); // stick? = true
+			}
+			$('#calendar').fullCalendar('unselect');
+    	
+	    	editDialog.dialog( "close" );
+	    	
+	    	$.ajax({
+			    type: "PATCH",
+			    url: "/event/"+codecabinet,
+			    data: JSON.stringify(eventData),
+			    contentType: "application/json; charset=utf-8",
+			    dataType: "json",
+			    success: function(data){
+			    	$('#calendar').fullCalendar( 'refetchEvents' );
+			    },
+			    failure: function(errMsg) {
+			        alert(errMsg);
+			    }
+			});
+    	}
+	 	return valid;
+    }
+    
+    function addEvent(start, end) {
+      	var valid = true;
+ 			
+ 			var eventStart = moment(startdateandtime.value).add(1, "h");
+ 			var eventEnd = moment(enddateandtime.value).add(1, "h");
+   
+		valid = valid && newtitle.value;
+	 	valid = valid && startdateandtime.value;
+	 	valid = valid && validateDateRange(eventStart, eventEnd);
+	 	    
+		if ( valid ) {
+	    	var eventData;
+			if (newtitle.value) {
+				eventData = {
+					title: newtitle.value,
+					//description: description.value,
+					start: eventStart,
+					finish: eventEnd, 
+				};
+				//$('#calendar').fullCalendar('renderEvent', eventData, true); // stick? = true
+			}
+			
+			$('#calendar').fullCalendar('unselect');
+			dialog.dialog( "close" );
+     
+			 $.ajax({
+			    type: "POST",
+			    url: "/event/"+codecabinet,
+			    data: JSON.stringify(eventData),
+			    contentType: "application/json; charset=utf-8",
+			    dataType: "json",
+			    success: function(data){
+			    	$('#calendar').fullCalendar('renderEvent', data, true); // stick? = true
+			    },
+			    failure: function(errMsg) {
+			        alert(errMsg);
+			    }
+			});
+      }
+      return valid;
+    }
+ 
+    dialog = $( "#dialog-form" ).dialog({
+      autoOpen: false,
+      height: 450,
+      width: 350,
+      modal: true,
+      buttons: {
+       "Create": addEvent,
+        Cancel: function() {
+          dialog.dialog( "close" );
+        }
+      },
+      close: function() {
+        form[ 0 ].reset();
+      }
+    });
+    
+    editDialog = $( "#edit-dialog-form" ).dialog({
+	      autoOpen: false,
+	      height: 450,
+	      width: 350,
+	      modal: true,
+	   /*    buttons: {
+	        Save: saveEvent,
+	        Delete: removeEvent,
+	        Cancel: function() {
+	          editDialog.dialog( "close" );
+	        }
+	      } */
+	      close: function() {
+	        form[ 0 ].reset();
+	      }
+	    });
+     
+    form = dialog.find( "form" ).on( "submit", function( event ) {
+      event.preventDefault();  
+      addEvent();
+    });
+ 
+    $( "#create-event" ).button().on( "click", function() {
+      dialog.dialog( "open" );
+    });
+    
+    $(document).ready(function() {
+    	
+    	$('#calendar').fullCalendar({
+			header: {
+				left: 'prev,next today',
+				center: 'title',
+				right: 'month,agendaWeek,agendaDay'
+			},
+			defaultDate: moment().format("YYYY-MM-DD"),
+			editable: true,
+			eventLimit: true, // allow "more" link when too many events
+			events: {
+		        url: '/allevents/'+codecabinet,
+		        type: 'GET',
+		        error: function() {
+		            alert('there was an error while fetching events!');
+		        },
+		        //color: 'blue',   // a non-ajax option
+		        //textColor: 'white' // a non-ajax option
+		    },
+			selectable: true,
+			selectHelper: true,
+			select: function(start, end) {
+				startdateandtime.value = moment(start).format("YYYY-MM-DDTHH:mm:ss");
+				enddateandtime.value = moment(end).format("YYYY-MM-DDTHH:mm:ss");
+				dialog.dialog( "open" );
+			},
+			eventClick: function(event, element) {
+				editEvent(event, element);
+				
+		       //$('#calendar').fullCalendar('updateEvent', event);
+		    },
+		    eventMouseover: function(event, jsEvent, view) {
+
+		   	},
+		    eventMouseout: function(event, jsEvent, view) {
+		    },
+			loading: function(bool) {
+				$('#loading').toggle(bool);
+			}
+		});
+	});
+  }); 
+
+  
+  </script>
+<style>
+
+	body {
+		margin: 0;
+		padding: 0;
+		font-family: "Lucida Grande",Helvetica,Arial,Verdana,sans-serif;
+		font-size: 14px;
+	}
+
+	#script-warning {
+		display: none;
+		background: #eee;
+		border-bottom: 1px solid #ddd;
+		padding: 0 10px;
+		line-height: 40px;
+		text-align: center;
+		font-weight: bold;
+		font-size: 12px;
+		color: red;
+	}
+
+	#loading {
+		display: none;
+		position: absolute;
+		top: 10px;
+		right: 10px;
+	}
+
+	#calendar {
+		max-width:80000px;
+		margin: 0  auto;
+		padding: 0 10px;
+		 margin-left: 30%;
+	}
+		#calendar2 {
+		max-width:8000px;
+		margin: 0  auto;
+		padding: 0 10px;
+		 margin-left: 30%;
+	}
+	.fc-title{
+	
+	 font-size: 250%;
+	}
+	.fc-time{
+	
+	 font-size: 200%;
+	}
+
+</style>
+
+<style>
+
+	#header {
+	    background-color:white;
+	    color:black;
+	    text-align:center;
+	    padding:5px;
+	    
+	}
+	#nav {
+	    line-height:30px;
+	    background-color:#eeeeee;
+	    height:300px;
+	    width:100px;
+	    float:left;
+	    padding:5px;	      
+	}
+	#section {
+	    width:350px;
+	    float:left;
+	    padding:10px;	 	 
+	}
+	#footer {
+	    background-color:black;
+	    color:white;
+	    clear:both;
+	    text-align:center;
+	   padding:5px;	 	 
+	}
+	
+</style>
+
+  <link rel="stylesheet" href="modalstyle.css"/>
+  <style>
+    body { font-size: 100%; }
+    label, input { display:block; }
+    input.text { margin-bottom:12px; width:100%; padding: .4em; }
+    
+    description { margin-bottom:12px; width:100%; padding: .4em; }
+    
+    fieldset { padding:0; border:0; margin-top:25px; height: 200px;}
+    h1 { font-size: 4.2em; margin: .6em 0; }
+    div#events-contain { width: 350px; margin: 20px 0; }
+    div#events-contain table { margin: 1em 0; border-collapse: collapse; width: 100%; }
+    div#events-contain table td, div#events-contain table th { border: 1px solid #eee; padding: .6em 10px; text-align: left; }
+    .ui-dialog .ui-state-error { padding: .3em; }
+    .validateTips { border: 1px solid transparent; padding: 0.3em; }
+  </style>
+</head>
+<body>
+	 <nav class="navbar navbar-inverse navbar-fixed-top">
+		<div class="container">
+			<div class="navbar-header">
+				<button type="button" class="navbar-toggle collapsed"
+					data-toggle="collapse" data-target="#navbar" aria-expanded="false"
+					aria-controls="navbar">
+					<span class="sr-only">Toggle navigation</span> <span
+						class="icon-bar"></span> <span class="icon-bar"></span> <span
+						class="icon-bar"></span>
+				</button>
+				<a class="navbar-brand" href="#" th:href="@{/}">TeleCosult Module</a>
+			</div>
+			<div id="navbar" class="collapse navbar-collapse">
+				<ul class="nav navbar-nav">
+					<li sec:authorize="isAuthenticated()"><a th:href="@{/logout}">Logout</a></li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+  <!--  <ul class="list-group" style=" position: absolute;
+  left: 0px;
+  width: 300px;
+  
+  padding: 10px;">
+  <li id="patient1" class="list-group-item active">Cras justo odio <button style=" position: absolue;
+  right: 0px;
+  width: 5px;
+  
+ " id="myBtnCall">Try it</button> </li>
+  <li id="patient2"  class="list-group-item">Dapibus ac facilisis in<div><button id="myBtnCall">Try it</button> </div> </li>
+  <li id="patient3"   class="list-group-item"><div class="row"> <div class=" col s1"> Morbi leo risus</div> <div class=" col s1"><button id="myBtnCall">Try it</button> </div></div> </li>
+  <li id="patient4"  class="list-group-item">Porta ac consectetur ac <button id="myBtnCall">Try it</button> </li>
+  <li id="patient5"  class="list-group-item">Vestibulum at eros <button  id="myBtnCall">Try it</button></li>
+</ul> -->
+	<br>
+	<br>
+	
+	
+
+		
+     	<button type="button" style=" position:absolute ; top : 10%; right: 20px;" class="btn icon-btn btn-primary" data-toggle="modal" data-target="#myModal" data-backdrop="false">
+<span class="glyphicon btn-glyphicon glyphicon-plus img-circle text-success"></span>
+Ajouter patient
+</button>	
+  
+  
+  <button type="button" style=" position:absolute ; top : 16%; right: 20px;" class="btn icon-btn btn-primary"data-toggle="modal" data-target="#myModalist" data-backdrop="false">
+<span class="glyphicon btn-glyphicon glyphicon glyphicon glyphicon glyphicon-eye-open img-circle text-success"></span>
+Liste des patients
+</button>	
+
+<a  >
+ 	<button  id="button2" type="button" data-toggle="modal" data-target="#myModalvisiotelconsultCall" data-backdrop="false"  style=" position:absolute ; top : 22%; right: 20px;" class="btn icon-btn btn-info">
+ 	<span  class="glyphicon btn-glyphicon glyphicon glyphicon glyphicon-facetime-video img-circle  text-success"></span>
+ 	Commencer la consultation 
+
+
+</button></a>
+/
+ 	<button type="button" style=" position:absolute ; top : 28%; right: 20px;" class="btn icon-btn btn-success" data-toggle="modal" data-target="#myModalConsult" data-backdrop="false">
+<span class="glyphicon btn-glyphicon glyphicon glyphicon-ok-sign img-circle text-success"></span>
+Synthese de la consultation
+</button>
+
+<button type="button" style=" position:absolute ; top : 34%; right: 20px;" class="btn icon-btn btn-warning" onclick="window.location='https://cp.sync.com/files/';">
+<span class="glyphicon btn-glyphicon glyphicon glyphicon glyphicon glyphicon-eye-open img-circle text-success"></span>
+Consulter les ordonnances
+</button>	
+
+
+ 
+ 	<button type="button" style=" position:absolute ; top : 40%; right: 20px;" class="btn icon-btn btn-info" data-toggle="modal" data-target="#myModalordo" data-backdrop="false">
+<span class="glyphicon btn-glyphicon glyphicon glyphicon glyphicon-send img-circle text-success"></span>
+instruction d'envoie d'ordonance
+</button>		
+
+
+	55
+	
+	
+		<button type="button" style=" position:absolute ; bottom : 10%; right: 20px;" class="btn icon-btn btn-primary" data-toggle="modal" data-target="#myModalvisiotelexp" data-backdrop="false">
+<span class="glyphicon btn-glyphicon glyphicon-plus img-circle text-success"></span>
+Avis medecin 
+</button>	
+
+
+<a   >
+ 	<button id="button3" data-toggle="modal" data-target="#myModalvisiotelexpCall" data-backdrop="false"  type="button" style=" position:absolute ; bottom : 16%; right: 20px;" class="btn icon-btn btn-info">
+ 	<span class="glyphicon btn-glyphicon glyphicon glyphicon glyphicon-facetime-video img-circle  text-success"></span>
+ 	Commencer la téléexpertise 
+
+
+</button></a>
+
+	<!-- Modal -->
+  <div class="modal fade" id="myModal" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">Ajouter patient</h4>
+        </div>
+        <div class="modal-body">
+        <form  th:action="@{/patientadd}" th:object="${patientform}" method="post">
+            <div class="form-group">
+      <label for="name">Nom Prenon:</label>
+      <input type="text" class=" form-control " id="name" style="  color: #333;;  background-color: #d9edf7;" placeholder="Entrer nom et prenom du patient" name="name" th:field="*{name}">
+    </div>
+    
+    <div class="form-group">
+      <label for="cin">Cin:</label>
+      <input type="text" class="form-control " id="cin" style="   color: #333; background-color: #d9edf7;" placeholder="Entrer cin" name="cin" th:field="*{cin}" >
+    </div>
+    
+     <div class="form-group">
+      <label for="email">Email:</label>
+      <input type="email" class="form-control " id="email" style="   color: #333; background-color: #d9edf7;" placeholder="Entrer email"   th:field="*{email}" >
+    </div>
+    
+     <div class="form-group">
+      <label for="numtelephone">Telephone:</label>
+      <input type="text" class="form-control " id="numtelephone" style="   color: #333; background-color: #d9edf7;" placeholder="Entrer telephone" name="numtelephone" th:field="*{numtelephone}" >
+    </div>
+    
+    <div class="form-group">
+      <label for="adresse">Adresse:</label>
+      <input type="text" class="form-control " id="adresse" style="   color: #333; background-color: #d9edf7;" placeholder="Entrer adressse" name="Adresse" th:field="*{adresse}" >
+    </div>
+    
+    
+    <div class="form-group">
+      <label for="ville">Ville:</label>
+      <input type="text" class="form-control " id="ville" style="   color: #333; background-color: #d9edf7;" placeholder="Entrer ville" name="ville" th:field="*{ville}">
+    </div>
+    
+    <div class="form-group">
+						<button type="submit" class="btn btn-success">Ajouter</button>
+					
+					</div>
+        </form> 
+         
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+	
+999
+<!-- Modal -->
+  <div class="modal fade" id="myModalordo" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 150%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Instruction      </h4>
+        </div>
+        <div class="modal-body">
+        <div class="">
+		
+								 <img th:src="@{${'/img/orddonnance.png'}}" />
+							</div>
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  <!-- Modal -->
+  <div class="modal fade" id="myModalist" style="z-index: 9999; left :10% ; right: 5% ;width:1200px;" role="dialog " >
+    <div class="modal-dialog" style="width:1200px;">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 100%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Instruction      </h4>
+        </div>
+        <div class="modal-body">
+      
+<div style="width: 100%;" class="container">
+	<div class="row">
+		<table class="table table-hover table-responsive">
+		    <thead>
+		        <tr>
+		        
+		            <th>Nom & Prenom</th>
+		            <th>Email</th>
+		            <th>Num telephone</th>
+		            <th>CIN</th>
+		            <th>Adresse</th>
+		            <th>Ville</th>
+		        </tr>
+		    </thead>
+		    <tbody   th:each="patient : ${listpatient}" th:value="${patient.idonglet}" >
+		        <tr  id="d1">
+		
+		            
+		            <td id="l1" th:text=${patient.name} ></td>
+		            <td id="m1" th:text=${patient.email}></td>
+		             <td id="m1" th:text=${patient.numtelephone}></td>
+		              <td id="m1" th:text=${patient.cin} ></td>
+		               <td id="m1" th:text=${patient.adresse} ></td>
+		                <td id="m1" th:text=${patient.ville} ></td>
+		            <td><button type="button" data-toggle="modal" data-target="#edit" data-backdrop="false" data-uid="1" class="update btn btn-warning btn-sm"><span class="glyphicon glyphicon-pencil"></span></button></td>
+		            <td><button type="button" data-toggle="modal" data-target="#delete"  data-backdrop="false" data-uid="1" class="delete btn btn-danger btn-sm"><span class="glyphicon glyphicon-trash"></span></button></td>
+		        </tr>
+		        
+		    </tbody>
+		</table>
+	</div>
+</div>
+<div id="edit" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">×</button>
+        <h4 class="modal-title">Update Data</h4>
+      </div>
+      <div class="modal-body">
+           <input id="fn" type="text" class="form-control" name="fname" placeholder="First Name">
+           <input id="ln" type="text" class="form-control" name="fname" placeholder="Last Name">
+           <input id="mn" type="text" class="form-control" name="fname" placeholder="Middle Name">
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="up" class="btn btn-warning" data-dismiss="modal">Update</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div id="delete" class="modal fade" role="dialog">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="close" data-dismiss="modal">×</button>
+        <h4 class="modal-title">Delete Data</h4>
+      </div>
+      <div class="modal-body">
+        <strong>Are you sure you want to delete this data?</strong>
+      </div>
+      <div class="modal-footer">
+        <button type="button" id="del" class="btn btn-danger" data-dismiss="modal">Delete</button>
+        <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  
+<!-- /.modal -->
+	 <div class="modal fade" id="myModalvisio" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 150%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Boite d'envoie d'email      </h4>
+        </div>
+        <div class="modal-body">
+        <div class="">
+		
+								 <form  th:action="@{/patientsend}" th:object="${patientsendform}" method="post">
+            <div class="form-group">
+      <label for="emailP">Email du patient:</label>
+      <input  type="text" class=" form-control " id="emailP" style="  color: #333;;  background-color: #d9edf7;" placeholder="Entrer email du patient" name="emailP" th:field="*{emailP}">
+    </div>
+    
+    <div class="form-group">
+      <label for="objectMes">Object du message :</label>
+      <input type="text" class="form-control " id="objectMes" style="   color: #333; background-color: #d9edf7;" placeholder="Objet du message" name="objectMes" th:field="*{objectMes}" >
+    </div>
+    
+    
+    <div class="form-group">
+      <label for="description">Description :</label>
+      <textarea rows="4" cols="50" name="description"  class="form-control " id="description" style="   color: #333; background-color: #d9edf7;" placeholder="Taper votre message  (date et heure de la consulation / copier le  lien de la video call) "  th:field="*{description}" >
+      Description </textarea>
+    </div>
+    
+     <div class="form-group">
+						<button type="submit" class="btn btn-info">Envoyer</button>
+					
+					</div>
+        </form> 
+							</div> 
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  
+   <div class="modal fade" id="myModalvisiotelexp" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 150%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Boite d'envoie d'email      </h4>
+        </div>
+        <div class="modal-body">
+        <div class="">
+		
+								 <form  th:action="@{/patientsend}" th:object="${patientsendform}" method="post">
+            <div class="form-group">
+      <label for="emailP">Email du medecin:</label>
+      <input type="text" class=" form-control " style="  color: #333;;  background-color: #d9edf7;" placeholder="Entrer email du medecin" name="emailP" th:field="*{emailP}">
+    </div>
+    
+    <div class="form-group">
+      <label for="objectMes">Object du message :</label>
+      <input type="text" class="form-control " id="objectMes" style="   color: #333; background-color: #d9edf7;" placeholder="Objet du message" name="objectMes" th:field="*{objectMes}" >
+    </div>
+    
+    
+    <div class="form-group">
+      <label for="description">Description :</label>
+      <textarea rows="4" cols="50" name="description"  class="form-control " id="description" style="   color: #333; background-color: #d9edf7;" placeholder="Taper votre message  (demande d'avis / copier le  lien pour une video conference ) "  th:field="*{description}" >
+      Description </textarea>
+    </div>
+    
+     <div class="form-group">
+						<button type="submit" class="btn btn-info">Envoyer</button>
+					
+					</div>
+        </form> 
+							</div>
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+  
+   <div class="modal fade" id="myModalvisiotelexpCall" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 150%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Boite d'envoie d'email      </h4>
+        </div>
+        <div class="modal-body">
+        <div class="">
+		
+		 <iframe src="https://meet.jit.si/expertiseroom" allow="camera;microphone" width="800" height="600"></iframe>
+             </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+  
+    <div class="modal fade" id="myModalvisiotelconsultCall" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 150%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Boite d'envoie d'email      </h4>
+        </div>
+        <div class="modal-body">
+        <div class="">
+		
+		 <iframe src="https://meet.jit.si/consultationroom" allow="camera;microphone" width="800" height="600"></iframe>
+             </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+	65
+	 <div class="modal fade" id="myModalConsult" style="z-index: 9999;" role="dialog">
+    <div class="modal-dialog">
+    
+      <!-- Modal content-->
+      <div class="modal-content" style="width: 150%;">
+        <div class="modal-header">
+          <button type="button" class="close" data-dismiss="modal">&times;</button>
+          <h4 class="modal-title">                                                 Synthese de la consultation      </h4>
+        </div>
+        <div class="modal-body">
+        <div class="">
+		
+								 <form  th:action="@{/consultsynthese}" th:object="${consultsyntheseform}" method="post">
+       
+     <div class="form-group">
+          <select  th:field="*{namepatient}"  style="  color: #333;;  background-color: #d9edf7;"  class="form-control"  id="dropOperator">
+          
+                  <option  class=" form-control "   th:each="patient : ${listpatient}" th:value="${patient.idonglet}" th:text="${patient.name}"   >
+                  </option>
+          </select>
+
+          </div>
+    <div class="form-group">
+      <label for="dateconsult">Date de la consultation  :</label>
+      <input type="datetime-local" class="form-control " id="dateconsult" style="   color: #333; background-color: #d9edf7;"  name="dateconsult" th:field="*{dateconsult}" >
+    </div>
+    
+    
+    <div class="form-group">
+      <label for="description">Synthese :</label>
+      <textarea rows="4" cols="50" name="description"  class="form-control " id="description" style="   color: #333; background-color: #d9edf7;" placeholder="Synthese de  la consultation "  th:field="*{description}" >
+      Description </textarea>
+    </div>
+    
+     <div class="form-group">
+						<button type="submit" class="btn btn-success">Enregistrer</button>
+					
+					</div>
+        </form> 
+							</div>
+          
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+      
+    </div>
+  </div>
+	<div class="row">
+  <div class="col-3">..
+  
+		 <div class="list-group" style="   position: absolute;
+  left: 0px;
+  top : 10px;
+  width: 300px;
+   height: 100%;
+   
+  padding: 10px;">
+   	<div class="container main-section" style="   width: 300px; overflow-y:auto;overflow-x: hidden;height: 100%; ">
+		<div class="row">
+			<div class=" col-xs-12 left-sidebar"  style="    width: 300px;">
+				
+				<div class="left-chat" style="  height: 100%; background-color: #428bca" >
+					<ul>
+						<li>
+						     <div  style="    height:80px; ">
+  
+                                   	<h1 style="    color : white; "> TeleConsult </h1>
+
+								</div>
+						</li>
+						
+						<li>
+						    
+  
+                                   	<h4 style="  left:2px;  color : white; "> Envoyer email au patient </h4>
+
+								
+						</li>
+						<li th:each="patientItem, stat : ${listpatient}"> <div style="cursor: pointer;" >
+						
+						<div   data-toggle="modal" data-target="#myModalvisio" data-backdrop="false">
+							<div class="chat-left-img">
+		
+								 <img th:src="@{${'/img/avatar' + stat.index + '.png'}}" />
+							</div>
+							<div th:onclick="'javascript:passEmailToModal(\''+ ${patientItem.getEmail()} +'\');'" class="chat-left-detail">
+								<p th:text="${patientItem.getEmail()}"></p>
+								 
+							</div>
+							</div>
+							</div>
+						</li>
+						
+					</ul>
+				</div>
+			</div>
+  </div>
+	  </div>
+		</div>
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  .</div> <!-- 25% -->
+  <div class="col-9">...
+  
+
+
+	<div id='script-warning'>
+	</div>
+
+	<div id='loading'>loading...</div>
+	
+	<div id='calendar'></div>
+
+	<div id="dialog-form" title="Create new Event">
+	  <form id="event-form">
+	    <fieldset>
+	      <label for="title">title</label>
+	      <input type="text" name="newtitle" id="newtitle" value="New Event" class="text ui-widget-content ui-corner-all"/>
+	      
+	<!--       <label for="description">description:</label>
+	      <input type="text" name="description" id="description" value="" class="text ui-widget-content ui-corner-all "/> -->
+	      
+	  	  <br></br>
+	      <label for="startdateandtime">starts:</label>
+	      <input type="datetime-local" id="startdateandtime"/>
+	      <br></br>
+	      <label for="enddateandtime">ends:</label>
+	      <input type="datetime-local" id="enddateandtime"/>
+	      <input type="hidden" name="uid" id="uid"/>
+	      
+	      <input type="submit" tabindex="-1" style="position:absolute; top:-1000px"/> 
+	    </fieldset>
+	  </form>
+	</div>
+
+	<div id="edit-dialog-form" title="Consulter rendez-vous">
+	  <form id="edit-event-form">
+	    <fieldset>
+	      <label for="title">title</label>
+	      <input type="text" name="modtitle" id="modtitle" value="New Event" class="text ui-widget-content ui-corner-all"/>
+	      
+	      <!-- <label for="description">description:</label>
+	      <input type="text" name="moddescription" id="moddescription" value="" class="text ui-widget-content ui-corner-all "/> -->
+	      <label for="modstartdateandtime">starts:</label>
+	      <input type="datetime-local" id="modstartdateandtime"/>
+	      <br></br>
+	      <label for="modenddateandtime">ends:</label>
+	      <input type="datetime-local" id="modenddateandtime"/>   
+	      <input type="hidden" name="moduid" id="moduid"/>
+	      <input type="submit" tabindex="-1" style="position:absolute; top:-1000px"/> 
+	    </fieldset>
+	  </form>
+	</div></div> <!-- 75% -->
+</div>
+<!-- <div id='wrap' style=" position: absolute; top: 10%; left:15%; width:75%;
+   height: 10%;  ">
+
+    <div id='calendar' style=" position: absolute;  top: 10%;left:15%; width: 75%;
+  height: 10%; "></div>
+
+    <div style='clear:both'></div>
+  </div> -->
+  
+	<script type="text/javascript"
+		th:src="@{/webjars/jquery/3.2.1/jquery.min.js/}"></script>
+	<script type="text/javascript"
+		th:src="@{/webjars/bootstrap/3.3.7/js/bootstrap.min.js}"></script>
+		<script>
+/*  $("#button2").on("click",function(){
+      //console.log("hii");
+	 $.ajax({
+		    url: '/callvideo',
+	        type: 'GET',
+	        error: function() {
+	            alert('there was an error while fetching events!');
+	        },
+		});
+}); */
+ 
+/*  $("#button3").on("click",function(){
+     //console.log("hii");
+	 $.ajax({
+		    url: '/callvideo',
+	        type: 'GET',
+	        error: function() {
+	            alert('there was an error while fetching events!');
+	        },
+		});
+}); */
+ 
+ 
+function  passEmailToModal(email)
+   {
+	 
+	 
+	 document.getElementById("emailP").value = email;
+	
+	
+	}
+ 
+ 
+ /////////////////////////////////////////
+ $(document).ready(function(){
+   $(".update").click(function(){
+       var id = $(this).data("uid");
+       var f1 = $("#f1").html();
+       var l1 = $("#l1").html();
+       var m1 = $("#m1").html();
+       var f2 = $("#f2").html();
+       var l2 = $("#l2").html();
+       var m2 = $("#m2").html();
+       if(id==1){
+           $("#fn").val(f1);
+           $("#mn").val(m1);
+           $("#ln").val(l1);
+       }else if(id==2){
+           $("#fn").val(f2);
+           $("#mn").val(m2);
+           $("#ln").val(l2);
+       }
+       $("#up").click(function(){
+           if(id==1){
+               var fn = $("#fn").val();
+               var mn = $("#mn").val();
+               var ln = $("#ln").val();    
+               $("#f1").html(fn);
+               $("#m1").html(mn);
+               $("#l1").html(ln);
+           }else if(id==2){
+               var fn = $("#fn").val();
+               var mn = $("#mn").val();
+               var ln = $("#ln").val();    
+               $("#f2").html(fn);
+               $("#m2").html(mn);
+               $("#l2").html(ln);              
+           }
+       });
+   });
+   $(".delete").click(function(){
+      var id = $(this).data("uid");
+      $("#del").click(function(){
+          if(id==1){
+              $("#d1").html('');
+          }else if(id==2){
+              $("#d2").html('');
+          }
+      });
+   });
+});
+</script>
+</body>
+  
+</html>
